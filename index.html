@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>속도 조절 고양이 꼬리</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="cat-container">
+        <img src="cat_body.png" alt="Black Cat Body" class="cat-body-image">
+        
+        <svg class="cat-tail-svg" viewBox="0 0 100 200">
+            <path id="tail-path" d="M30 190 C40 150 40 90 50 25 Q55 10 70 25" 
+                  fill="none" stroke="black" stroke-width="40" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <div class="controls">
+        <input type="range" id="speed-slider" min="10" max="100" value="50">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

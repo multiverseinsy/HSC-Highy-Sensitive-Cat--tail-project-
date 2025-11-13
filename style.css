@@ -1,0 +1,133 @@
+:root {
+    /* 배경색 */
+    --background-color: #f7745f;
+    /* 📌 고양이 색상 (꼬리 색상)을 #1b1a1a로 변경 */
+    --cat-color: #1b1a1a; 
+    /* 슬라이더 버튼 색상: 찐한 다홍색 */
+    --slider-thumb-color: #FF4500; 
+    /* 슬라이더 트랙 색상: 진한 회색 (배경) */
+    --slider-track-color: #555555; 
+    /* 슬라이더 채움색 다홍색 */
+    --slider-fill-color: #FF4500; 
+    /* JS에서 동적으로 설정할 변수 */
+    --fill-percentage: 50%; 
+}
+
+body {
+    background-color: var(--background-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* 고양이 컨테이너 (고양이 크기 최종 확대) */
+.cat-container {
+    position: relative;
+    width: 550px; 
+    height: 600px; 
+    margin-bottom: 20px; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* 고양이 몸통 이미지 */
+.cat-body-image {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: auto;
+    z-index: 1;
+}
+
+/* SVG 꼬리 스타일 및 위치 */
+.cat-tail-svg {
+    position: absolute;
+    top: 45px;   
+    left: 319px;  
+    width: 150px; 
+    height: 200px; 
+    
+    /* 꼬리가 몸통 접합부를 기준으로 흔들리도록 설정 */
+    transform-origin: 30% 90%; 
+    animation: tail-wag-gif 1.5s infinite alternate ease-in-out; 
+    z-index: 0; 
+    overflow: visible; 
+}
+
+/* SVG 꼬리 모양 (두께 2배, 검은색) */
+#tail-path {
+    stroke: var(--cat-color); /* 이 변수를 통해 꼬리 색상이 제어됩니다. */
+    stroke-width: 40; 
+    stroke-linecap: round;
+    fill: none;
+}
+
+/* 꼬리 부드러운 흔들림 애니메이션 (텐션감 유지) */
+@keyframes tail-wag-gif {
+    0% {
+        transform: rotate(-5deg) translate(0, 0); 
+    }
+    33% {
+        transform: rotate(5deg) translate(-5px, 5px); 
+    }
+    66% {
+        transform: rotate(-15deg) translate(5px, -5px); 
+    }
+    100% {
+        transform: rotate(-5deg) translate(0, 0);
+    }
+}
+
+/* 컨트롤 영역 스타일 (라운드값 높임, 50% 반투명) */
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.5); 
+    border-radius: 30px; 
+    box-shadow: none; 
+}
+
+/* 슬라이더 전체 디자인 */
+#speed-slider {
+    width: 200px;
+    margin: 0; 
+    padding: 0;
+    -webkit-appearance: none; 
+    background: transparent;
+}
+
+/* 슬라이더 트랙 (움직이는 길) - 다홍색 채움 및 라운드값 높임 */
+#speed-slider::-webkit-slider-runway {
+    -webkit-appearance: none;
+    border: none;
+    height: 10px; 
+    border-radius: 15px; 
+    /* JS에서 --fill-percentage 변수값을 받아 다홍색으로 채움 */
+    background: linear-gradient(to right, 
+                var(--slider-fill-color) var(--fill-percentage), 
+                var(--slider-track-color) var(--fill-percentage));
+}
+
+/* 슬라이더 버튼 (Thumb) - 찐한 다홍색 */
+#speed-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; 
+    margin-top: -3px; 
+    height: 16px;
+    width: 16px;
+    background: var(--slider-thumb-color); 
+    border-radius: 50%;
+    border: none; 
+    cursor: pointer;
+}
+#speed-slider:focus {
+    outline: none; 
+}
